@@ -76,7 +76,7 @@ Failed REST responses from `schola-portal-api` return `application/problem+json`
 ## Port and network boundaries
 
 - Vite dev server: `5173`.
-- Container Nginx listener: `8080` (non-root `nginxinc/nginx-unprivileged`), mapped to `127.0.0.1:1115` by default in Compose files.
+- Container Nginx listener: `8080` (official `nginx` image, run without root), mapped to `127.0.0.1:1115` by default in Compose files.
 - Do not attach the web container to the infrastructure network: SeaweedFS is reachable there without a login.
 
 ## Testing model

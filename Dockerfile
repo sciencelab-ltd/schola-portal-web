@@ -13,7 +13,13 @@ COPY src ./src
 
 RUN bun run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginx:1.30.7-alpine-slim AS runtime
+
+# Patch Alpine packages newer than the base image, then let Nginx run without root.
+RUN apk upgrade --no-cache \
+  && sed -i -e '/^user /d' -e 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf \
+  && chown -R nginx:nginx /var/cache/nginx /etc/nginx/conf.d
+USER nginx
 
 LABEL org.opencontainers.image.title="OpenSchola Web"
 
