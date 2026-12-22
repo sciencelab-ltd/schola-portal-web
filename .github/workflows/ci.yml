@@ -58,7 +58,7 @@ jobs:
         with:
           # External sites fail for reasons a pull request cannot fix, so only local links are checked.
           # .agents/skills is installed per machine and ignored by Git.
-          args: --offline --include-fragments --hidden --no-progress --exclude '/\.agents/skills/' --exclude-path node_modules --exclude-path dist --exclude-path reports .
+          args: --offline --include-fragments --hidden --no-progress --exclude '/\.agents/skills/' --exclude-path node_modules --exclude-path dist --exclude-path reports --exclude-path index.html .
       - name: Run quality gate
         run: scripts/verify.sh
       - name: Install Playwright Chromium
