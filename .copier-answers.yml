@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier; do not edit manually.
+_commit: v0.2.0
+_src_path: gh:vanlinhtruongdang/ai-engineering-frontend-template
+author: OpenSchola Maintainers
+description: Web app (PWA) of the OpenSchola student portal.
+github_owner: vanlinhtruongdang
+project_name: OpenSchola Web
+project_slug: schola-portal-web
