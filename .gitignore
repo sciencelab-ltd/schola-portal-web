@@ -1,11 +1,48 @@
-.env
-.env.*
-!.env.example
-*.pem
-*.key
+# Dependencies and builds
 node_modules/
 dist/
-build/
-.next/
-coverage/
+.vite/
+
+# Test reports
+reports/
+test-results/
+playwright-report/
+blob-report/
+
+# Regenerated from the backend OpenAPI schema with `bun run api:types`
+src/lib/api/generated/*.ts
+
+# Secrets: only the .env templates with placeholders are tracked
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Editor and OS
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Personal agent tooling from the template: stays on each machine, not shared
+/.agents/*
+!/.agents/frontend-conventions.md
+!/.agents/git-conventions.md
+!/.agents/testing-guidelines.md
+/.claude/
+/.codex/
+/.github/agents/
+/.github/copilot-instructions.md
+/.github/hooks/
+/.gitnexus/
+/.gitnexusrc
+/assets/diagrams/
+/scripts/demo/
+/scripts/gitnexus-refresh.sh
+/scripts/install-skills.sh
+/skills-catalog.json
+/skills-lock.json
+/tests/scripts/fixtures/
+/tests/scripts/test-install-skills.sh
