@@ -6,7 +6,7 @@ The repository currently holds the foundation: routing, API client, error handli
 
 ## Run locally
 
-Requires [Bun](https://bun.sh/) 1.3 or later and Node.js `^22.18.0 || >=24.11.0`.
+Requires [Bun](https://bun.sh/) 1.3 or later and Node.js `^24.11.0 || >=26.0.0`.
 
 ```bash
 bun install --frozen-lockfile
