@@ -1,0 +1,20 @@
+{
+  "name": "@openschola/app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "typecheck": "astro check --minimumFailingSeverity warning"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
+    "@openschola/shared": "workspace:*",
+    "@unocss/astro": "^66.14.0",
+    "@vite-pwa/astro": "^2.0.5",
+    "astro": "^7.5.3",
+    "svelte": "^5.63.0"
+  }
+}
