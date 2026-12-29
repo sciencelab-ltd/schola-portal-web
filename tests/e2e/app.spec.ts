@@ -32,6 +32,25 @@ test("the app opens offline, and the service worker leaves /api alone", async ({
   expect(cached.filter((path) => path.startsWith("/api"))).toEqual([]);
 });
 
+test("a new version waits until the student accepts it", async ({ page }) => {
+  await page.goto(app);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  const button = page.getByRole("button", { name: "Cập nhật" });
+  await expect(button).toBeHidden();
+
+  // Another address of the same file counts as a new version.
+  await page.evaluate(() => navigator.serviceWorker.register("/sw.js?v=2"));
+  await expect(button).toBeVisible();
+  const controller = () =>
+    page.evaluate(() => navigator.serviceWorker.controller?.scriptURL.split("/").at(-1));
+  expect(await controller()).toBe("sw.js");
+
+  await Promise.all([page.waitForEvent("load"), button.click()]);
+  expect(await controller()).toBe("sw.js?v=2");
+});
+
 test("a failed API call shows the request ID", async ({ browser }) => {
   // The worker would hide the page's requests from the mock.
   const context = await browser.newContext({ serviceWorkers: "block" });

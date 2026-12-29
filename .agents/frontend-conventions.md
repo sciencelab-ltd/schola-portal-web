@@ -29,7 +29,7 @@
 ## Calling the API
 
 - Use `apiRequest()` from [`shared/api/client.ts`](../shared/api/client.ts) with a path such as `/api/v1/health`. The API is on the same origin, in development through the Vite proxy, so there is no base URL to configure.
-- Pass a Zod schema for every response that the page reads. Failures arrive as `ApiProblemError`; show its `requestId`.
+- Pass a Zod schema for every response that the page reads. Failures arrive as `ApiProblemError`; show its `requestId`. On `admin`, a 401 without a problem body means that the Cloudflare Access session has ended: reload the page, and Access shows its login.
 - `bun run api:types` writes the types of the API to `shared/api/generated/schema.d.ts` from `openapi.json` in a checkout of schola-portal-api next to this one (`OPENAPI=<path or URL>` for another place). Commit the result.
 
 ## Offline and private data

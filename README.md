@@ -39,8 +39,10 @@ With Docker, on the network that schola-portal-infra creates:
 
 ```bash
 cp .env.example .env    # then replace every CHANGE_ME
-docker compose up --build
+docker compose -f compose.yml -f compose.dev.yml up --build
 ```
+
+[`compose.dev.yml`](compose.dev.yml) opens the ports on this machine. Staging and production use `compose.yml` alone, which opens none.
 
 `web` picks the site from the host name: `http://app.localhost:1115` and `http://admin.localhost:1115`.
 

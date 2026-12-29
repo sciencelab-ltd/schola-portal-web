@@ -64,6 +64,7 @@ What comes next for a student (F02) is a page that combines `schedule` and `post
 ## Editor and Cloudflare Access
 
 - Browsers cannot reach the S3 port. The [storage adapter](../cms/src/adapters/s3.ts) refuses signed uploads, and EmDash then takes the file itself and stores it.
+- The SEO fields of EmDash stay off in `cms/seed/seed.json`. A change to them on a published post goes live at once, without approval ([emdash#4028](https://github.com/emdash-cms/emdash/issues/4028)). EmDash skips a collection that exists, so editing the seed does not change a database that is already set up.
 - Visitors load some images from `/_emdash/api/media/file/*`. Access must protect `/_emdash/*` with a bypass for that path, or images break for everyone who is not an editor.
 - Whoever opens `/_emdash/admin` first on an empty database becomes the administrator. Turn Access on before the first start.
 - Sessions of editors are files in the volume `cms-sessions`. Losing it signs editors out and nothing more.
@@ -77,6 +78,8 @@ What comes next for a student (F02) is a page that combines `schedule` and `post
 | Errors | `no-store` | A missing file must not be remembered |
 
 The service worker of `app` stores the built pages, scripts, styles and fonts. It has no route for `/api` and no fallback page, because a fallback would answer for `/api` too.
+
+A new version waits until the student presses the button in `UpdateNotice.svelte`. Replacing the running version by itself could lose what the student is typing, and an open page could ask for files that the new version no longer has. Keep `registerType: "prompt"`: changing it after the first release is hard, because the installed service workers follow the old rule.
 
 ## Overrides
 

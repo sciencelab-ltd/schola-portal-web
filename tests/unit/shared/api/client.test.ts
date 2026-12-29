@@ -24,6 +24,7 @@ it("calls the same origin with a request ID and validates the response", async (
   const [url, init] = mock.mock.calls[0] ?? [];
   expect(url).toBe("/api/v1/items?page=2");
   expect(new Headers(init?.headers).get("X-Request-ID")).toBeTruthy();
+  expect(new Headers(init?.headers).get("X-Requested-With")).toBe("XMLHttpRequest");
   await expect(
     apiRequest({ path: "/api/v1/items", schema: z.object({ page: z.number() }) }),
   ).rejects.toThrow(z.ZodError);
@@ -58,6 +59,13 @@ it("turns problem+json into ApiProblemError", async () => {
   await expect(
     apiRequest({ path: "/api/v1/items", method: "POST", body: {}, schema: anything }),
   ).rejects.toMatchObject({ status: 422, requestId: "req-422", problem: { errors: [{}] } });
+});
+
+it("reports an expired Cloudflare Access session as 401, not as a lost network", async () => {
+  mockFetch(() => new Response("<html></html>", { status: 401 }));
+  await expect(apiRequest({ path: "/api/v1/admin/x", schema: anything })).rejects.toMatchObject({
+    status: 401,
+  });
 });
 
 it("reports a network failure as status 0 with the caller's request ID", async () => {
