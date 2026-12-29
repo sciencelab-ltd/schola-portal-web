@@ -92,6 +92,7 @@ export default defineConfig({
         @media (prefers-color-scheme:dark){:root{${colorVariables(1)}}}
         *,::before,::after{box-sizing:border-box}
         body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+        button,input,select,textarea{font:inherit}
         :focus-visible{outline:${focus.width} solid var(--color-on-surface);outline-offset:${focus.offset}}
         @media (prefers-reduced-motion:reduce){*,::before,::after{
           animation-duration:.01ms!important;animation-iteration-count:1!important;

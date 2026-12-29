@@ -14,8 +14,8 @@ export default defineConfig({
     UnoCSS(),
     svelte(),
     AstroPWA({
-      registerType: "autoUpdate",
-      injectRegister: "script-defer",
+      // UpdateNotice.svelte registers the service worker and asks before a new version takes over.
+      registerType: "prompt",
       manifest: {
         name: "OpenSchola",
         short_name: "OpenSchola",

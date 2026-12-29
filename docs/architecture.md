@@ -79,6 +79,8 @@ What comes next for a student (F02) is a page that combines `schedule` and `post
 
 The service worker of `app` stores the built pages, scripts, styles and fonts. It has no route for `/api` and no fallback page, because a fallback would answer for `/api` too.
 
+A new version waits until the student presses the button in `UpdateNotice.svelte`. Replacing the running version by itself could lose what the student is typing, and an open page could ask for files that the new version no longer has. Keep `registerType: "prompt"`: changing it after the first release is hard, because the installed service workers follow the old rule.
+
 ## Overrides
 
 `overrides` in [`package.json`](../package.json) lifts `domutils` and `parse5` past versions with known vulnerabilities. Astro and EmDash still ask for older ones. Remove a line when `bun why <name>` shows that nobody does.
