@@ -1,0 +1,54 @@
+{
+  "name": "schola-portal-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web front ends of the OpenSchola student portal.",
+  "author": "OpenSchola Maintainers",
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "shared",
+    "cms",
+    "app",
+    "admin"
+  ],
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "dev:app": "bun run --cwd app dev",
+    "dev:admin": "bun run --cwd admin dev",
+    "dev:cms": "bun run --cwd cms dev",
+    "build": "bun run --filter './*' build",
+    "typecheck": "tsc --noEmit && bun run --filter './*' typecheck",
+    "lint": "biome check --error-on-warnings . && eslint . && stylelint '{shared,cms,app,admin}/**/*.{css,astro,svelte}'",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "api:types": "openapi-typescript ${OPENAPI:-../schola-portal-api/openapi.json} -o shared/api-schema.d.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/parser": "^8.77.0",
+    "astro": "^7.5.3",
+    "astro-eslint-parser": "^3.2.0",
+    "eslint": "^10.17.0",
+    "openapi-typescript": "^7.13.0",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^18.2.0",
+    "svelte": "^5.63.0",
+    "svelte-eslint-parser": "^1.13.0",
+    "typescript": "^6",
+    "unocss": "^66.14.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "domutils": "^4.1.2",
+    "parse5": "^8.1.1"
+  }
+}
