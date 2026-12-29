@@ -1,7 +1,7 @@
 error_page 404 /404.html;
 
 # cloudflared sends /api to the API. A request that lands here is a routing mistake, not a page.
-location /api/ {
+location ~ ^/api(?:/|$) {
     error_page 404 @api_misrouted;
     return 404;
 }

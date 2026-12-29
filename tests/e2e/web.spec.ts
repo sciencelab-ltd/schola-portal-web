@@ -17,6 +17,11 @@ test("each host serves its own site with security headers", async ({ request, pa
       "x-frame-options": "DENY",
     });
   }
+  for (const path of ["/api", "/api/v1/health"]) {
+    const response = await request.get(`${app}${path}`);
+    expect(response.status()).toBe(404);
+    expect(response.headers()["content-type"]).toBe("application/problem+json");
+  }
   expect((await request.get("http://localhost:51115/")).status()).toBe(404);
   expect((await request.get("http://localhost:51115/health")).status()).toBe(200);
 });
