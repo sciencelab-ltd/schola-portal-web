@@ -53,6 +53,7 @@ USER node
 LABEL org.opencontainers.image.title="OpenSchola CMS" \
   org.opencontainers.image.licenses="AGPL-3.0-or-later"
 EXPOSE 4321
+# The home page needs the database. The health endpoint of EmDash answers 200 without one.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:4321/_emdash/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:4321/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
 CMD ["node", "dist/server/entry.mjs"]
