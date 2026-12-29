@@ -1,6 +1,4 @@
 # Throwaway backing services for the browser tests, in memory. Same versions as schola-portal-infra.
-name: schola-portal-web-e2e
-
 services:
   postgres:
     image: postgres:18.7-trixie

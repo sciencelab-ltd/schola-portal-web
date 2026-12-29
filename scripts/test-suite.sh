@@ -14,7 +14,9 @@ case "$lane" in
     exec bun run test "$@"
     ;;
   e2e)
-    compose=(docker compose --env-file tests/e2e/e2e.env -f compose.yml -f tests/e2e/compose.yml)
+    # The name is explicit because COMPOSE_PROJECT_NAME would win over the one in the file, and the
+    # cleanup deletes volumes.
+    compose=(docker compose -p schola-portal-web-e2e --env-file tests/e2e/e2e.env -f compose.yml -f tests/e2e/compose.yml)
     cleanup() {
       status=$?
       if (( status != 0 )); then
