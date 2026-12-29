@@ -6,7 +6,7 @@ import { colors } from "../../../shared/tokens.ts";
 const eslint = new ESLint();
 
 async function lintCode(file: string, code: string): Promise<string[]> {
-  const [result] = await eslint.lintText(code, { filePath: `app/src/${file}` });
+  const [result] = await eslint.lintText(code, { filePath: `app/src/components/${file}` });
   return (result?.messages ?? []).map(({ messageId, message }) => messageId ?? message);
 }
 
@@ -28,6 +28,7 @@ it.each([
   ["a.svelte", '<svg><path stroke="#fff" /></svg>', "paint"],
   ["a.ts", 'export const views = { warning: "bg-amber-200" };', "class"],
   ["a.ts", "export const name = (c: string) => `text-${c}`;", "dynamic"],
+  ["a.astro", '<script>document.body.className = "bg-blue-500";</script>', "class"],
   ["a.ts", 'export const ink = "#1b5eab";', "color"],
   ["a.ts", 'export const ink = "oklch(0.5 0.1 250)";', "color"],
 ])("rejects %s: %s", async (file, code, messageId) => {
@@ -45,7 +46,7 @@ it.each([
 });
 
 async function lintCss(file: string, code: string): Promise<string[]> {
-  const { results } = await stylelint.lint({ code, codeFilename: `app/src/${file}` });
+  const { results } = await stylelint.lint({ code, codeFilename: `app/src/components/${file}` });
   return (results[0]?.warnings ?? []).map(({ rule }) => rule);
 }
 
@@ -60,6 +61,10 @@ it.each([
     "declaration-property-value-disallowed-list",
   ],
   ["a.css", "p { --color-primary: var(--color-error) }", "property-disallowed-list"],
+  ["a.css", "p { font-size: 37px }", "property-disallowed-list"],
+  ["a.css", "p { font: 37px/1.2 Arial }", "property-disallowed-list"],
+  ["a.astro", "<p>x</p><style>p { line-height: 3 }</style>", "property-disallowed-list"],
+  ["a.svelte", "<p>x</p><style>p { font-size: 37px }</style>", "property-disallowed-list"],
   ["a.css", "p { @apply bg-surface; }", "at-rule-disallowed-list"],
   ["a.svelte", "<p>x</p><style>p { color: #123456 }</style>", "color-no-hex"],
   [

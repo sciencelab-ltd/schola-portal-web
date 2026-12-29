@@ -33,7 +33,13 @@ const config: Config = {
       "/radius$/": only(...variables("radius", radius), "0"),
     },
     // New variables would be a second source of values, and an unknown one falls back silently.
-    "property-disallowed-list": ["/^--/"],
+    // Text gets its size, weight and spacing together, from a `type-*` class.
+    "property-disallowed-list": [
+      "/^--/",
+      "/^font(?:-family|-size|-weight)?$/",
+      "line-height",
+      "letter-spacing",
+    ],
     "declaration-property-value-disallowed-list": {
       "/.*/": [`/var\\((?!${known.map((name) => name.slice(5, -2)).join("\\)|")}\\))/`],
     },

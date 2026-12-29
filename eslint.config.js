@@ -1,5 +1,6 @@
 import * as typescript from "@typescript-eslint/parser";
 import * as astro from "astro-eslint-parser";
+import astroPlugin from "eslint-plugin-astro";
 import * as svelte from "svelte-eslint-parser";
 import { designTokens } from "./lint/design-tokens.ts";
 import { importBoundaries } from "./lint/import-boundaries.ts";
@@ -26,6 +27,12 @@ export default [
     },
     rules: { "openschola/design-tokens": "error", "openschola/import-boundaries": "error" },
   })),
+  // Hands the <script> blocks of Astro files to the rules above as TypeScript.
+  {
+    files: ["**/*.astro"],
+    plugins: { astro: astroPlugin },
+    processor: "astro/client-side-ts",
+  },
   // The one file with raw values.
   { files: ["shared/tokens.ts"], rules: { "openschola/design-tokens": "off" } },
 ];

@@ -20,16 +20,29 @@ it.each([
   ["app/src/lib/a.ts", 'export { a } from "../stores/a.ts";'],
   ["app/src/lib/a.ts", 'export const a = () => import("../components/a.ts");'],
   ["app/astro.config.ts", 'import "../admin/astro.config.ts";'],
+  // The browser scripts of an Astro file.
+  ["app/src/features/posts/A.astro", '<script>import "../schedule/a.ts";</script>'],
+  // The index file of a folder.
+  ["app/src/lib/a.ts", 'import "../stores";'],
+  ["app/src/features/posts/a.ts", 'import "..";'],
+  ["shared/api/a.ts", 'import "@openschola/shared/ui";'],
+  ["app/src/components/A.svelte", '<script>import "../stores/a.ts";</script>'],
+  ["app/src/pages/a.astro", '---\nimport "./b.astro";\n---\n'],
+  ["cms/src/pages/a.astro", '---\nimport "../adapters/postgres.ts";\n---\n'],
+  ["cms/src/plugins/a.ts", 'import "../adapters/s3.ts";'],
 ])("rejects an import in %s: %s", async (file, code) => {
   expect(await violations(file, code)).toEqual(["import"]);
 });
 
-it.each(["app/src/utils/a.ts", "admin/src/hooks/a.ts", "shared/helpers/a.ts"])(
-  "rejects the folder of %s",
-  async (file) => {
-    expect(await violations(file, "export {};")).toEqual(["folder"]);
-  },
-);
+it.each([
+  "app/src/utils/a.ts",
+  "admin/src/hooks/a.ts",
+  "shared/helpers/a.ts",
+  "app/src/a.ts",
+  "shared/a.ts",
+])("rejects the place of %s", async (file) => {
+  expect(await violations(file, "export {};")).toEqual(["folder"]);
+});
 
 it.each([
   ["app/src/pages/index.astro", '---\nimport "../features/posts/A.svelte";\n---\n'],
@@ -37,6 +50,9 @@ it.each([
   ["app/src/features/posts/a.ts", 'import "@openschola/shared/api/client.ts";\nimport "zod";'],
   ["shared/ui/A.svelte", '<script>import "../api/client.ts";</script>'],
   ["shared/ui/a.ts", 'import "../tokens.ts";'],
+  ["app/src/features/posts/A.astro", '<script>import "../../lib/a.ts";</script>'],
+  ["app/src/pages/a.astro", '---\nimport "../features/posts";\n---\n'],
+  ["cms/src/adapters/a.ts", 'import "./s3.ts";\nimport "../lib/a.ts";'],
   ["cms/src/live.config.ts", 'import "./lib/a.ts";'],
 ])("accepts %s: %s", async (file, code) => {
   expect(await violations(file, code)).toEqual([]);

@@ -13,17 +13,17 @@ The [diagrams](diagrams/README.md) show the parts, one page of `app` at work, an
 | `*/src/layouts/` | Frame around the pages: head, navigation | Content of one page | `pages` |
 | `*/src/features/<name>/` | Everything of one feature: islands, API calls, logic, its own stores | Code of another feature | `pages`, `layouts`, itself |
 | `*/src/components/` | Interface parts without knowledge of a feature | API calls, shared state | `pages`, `layouts`, `features` |
-| `*/src/stores/` | State that two features share | State of one feature | All of the above |
-| `cms/src/plugins/` | EmDash plugins of ours | Changes to EmDash itself | `astro.config.ts`, `components` and above |
+| `*/src/stores/` | State that two features share | State of one feature | `pages`, `layouts`, `features` |
+| `cms/src/plugins/` | EmDash plugins of ours | Changes to EmDash itself | `astro.config.ts`, `pages`, `layouts`, `components` |
 | `cms/src/adapters/` | Database and storage adapters, which read the environment at start | Settings fixed at build time | `astro.config.ts` |
-| `*/src/lib/` | Plain TypeScript that several folders use | Astro, Svelte, state | All of the above |
+| `*/src/lib/` | Plain TypeScript that several folders use | Astro, Svelte, state | Every folder of the workspace |
 
 Rules that `scripts/verify.sh` and CI check with [`lint/import-boundaries.ts`](../lint/import-boundaries.ts):
 
 - `app`, `admin` and `cms` never import each other. They only import `shared`, which imports none of them.
-- Inside a workspace, code imports from its own folder or from one further down the table, never up.
+- Inside a workspace, a folder is imported only from the places in the last column, and from itself. Pages do not import each other.
 - One feature never imports another. A page combines them, and what they share moves to `stores/`, `components/` or `lib/`.
-- A folder that is not in the table is an error. To add one, change the table and the rule in the same pull request.
+- A folder that is not in the table is an error, and so is a loose file next to the folders, except `shared/tokens.ts` and `cms/src/live.config.ts`. To add one, change the table and the rule in the same pull request.
 
 A folder with only a `.gitkeep` waits for the features in the specification:
 
