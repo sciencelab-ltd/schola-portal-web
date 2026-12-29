@@ -1,7 +1,9 @@
 import { ESLint } from "eslint";
 import stylelint from "stylelint";
+import { createGenerator } from "unocss";
 import { expect, it } from "vitest";
 import { colors } from "../../../shared/tokens.ts";
+import unoConfig from "../../../uno.config.ts";
 
 const eslint = new ESLint();
 
@@ -113,4 +115,10 @@ it.each([
       .sort((a, b) => a - b);
     expect((light + 0.05) / (dark + 0.05)).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+it("draws icons in the text color", async () => {
+  const generator = await createGenerator(unoConfig);
+  const { css } = await generator.generate("i-symbols:error", { preflights: false });
+  expect(css).toMatch(/background-color:\s*currentColor/i);
 });

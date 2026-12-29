@@ -69,6 +69,8 @@ export default defineConfig({
   presets: [
     // Inline SVG masks: only the icons in use are shipped, while the icon font alone is 0.9 to 5 MB.
     presetIcons({
+      // The files name no color, so the automatic mode would draw them as black images.
+      mode: "mask",
       collections: {
         symbols: (name) =>
           existsSync(symbolFile(name)) ? readFileSync(symbolFile(name), "utf8") : undefined,
