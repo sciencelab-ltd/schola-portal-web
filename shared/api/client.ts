@@ -43,6 +43,9 @@ export async function apiRequest<T>(options: ApiRequestOptions<T>): Promise<T> {
 
   const headers = new Headers(options.headers);
   headers.set("Accept", "application/json, application/problem+json");
+  // Cloudflare Access then answers an expired session with 401. Without it, Access redirects to its
+  // login page on another origin, which fetch reports like a lost network.
+  headers.set("X-Requested-With", "XMLHttpRequest");
   const existingRequestId = headers.get("X-Request-ID")?.trim();
   const effectiveRequestId = existingRequestId || generateRequestId();
   if (!existingRequestId) {
