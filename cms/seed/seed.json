@@ -9,7 +9,7 @@
       "label": "Tin",
       "labelSingular": "Tin",
       "urlPattern": "/tin/{slug}",
-      "supports": ["drafts", "revisions", "preview", "seo"],
+      "supports": ["drafts", "revisions", "preview"],
       "fields": [
         { "slug": "title", "label": "Tiêu đề", "type": "string", "required": true },
         { "slug": "featured_image", "label": "Ảnh đại diện", "type": "image" },

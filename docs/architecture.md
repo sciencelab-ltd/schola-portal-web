@@ -64,6 +64,7 @@ What comes next for a student (F02) is a page that combines `schedule` and `post
 ## Editor and Cloudflare Access
 
 - Browsers cannot reach the S3 port. The [storage adapter](../cms/src/adapters/s3.ts) refuses signed uploads, and EmDash then takes the file itself and stores it.
+- The SEO fields of EmDash stay off in `cms/seed/seed.json`. A change to them on a published post goes live at once, without approval ([emdash#4028](https://github.com/emdash-cms/emdash/issues/4028)). EmDash skips a collection that exists, so editing the seed does not change a database that is already set up.
 - Visitors load some images from `/_emdash/api/media/file/*`. Access must protect `/_emdash/*` with a bypass for that path, or images break for everyone who is not an editor.
 - Whoever opens `/_emdash/admin` first on an empty database becomes the administrator. Turn Access on before the first start.
 - Sessions of editors are files in the volume `cms-sessions`. Losing it signs editors out and nothing more.
