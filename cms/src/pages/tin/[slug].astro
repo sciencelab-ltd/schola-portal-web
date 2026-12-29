@@ -1,0 +1,18 @@
+---
+import Layout from "@openschola/shared/Layout.astro";
+import { decodeSlug, getEmDashEntry } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+
+const slug = decodeSlug(Astro.params.slug);
+const { entry: post, error } = slug ? await getEmDashEntry("posts", slug) : {};
+if (error) throw error;
+if (!post) return Astro.rewrite("/404");
+---
+
+<Layout title={post.data.title}>
+  <article>
+    <h1 class="m-0 type-headline-medium">{post.data.title}</h1>
+    {post.data.featured_image && <Image image={post.data.featured_image} />}
+    <PortableText value={post.data.content} />
+  </article>
+</Layout>
