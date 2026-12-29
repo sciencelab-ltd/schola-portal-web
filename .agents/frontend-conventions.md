@@ -17,8 +17,9 @@
 
 ## Design tokens
 
+- [DESIGN.md](../DESIGN.md) says where the values come from, and the rules for touch, focus and motion.
 - [`shared/tokens.ts`](../shared/tokens.ts) is the only place with raw values. [`uno.config.ts`](../uno.config.ts) lists every class made from it. There is no utility preset, so `bg-blue-500` and `p-[13px]` do not exist.
-- Need a class? Add it to `uno.config.ts`. Need a value? It must be approved in the design first, then added to `shared/tokens.ts`.
+- Need a class? Add it to `uno.config.ts`. Need a value? It must be in the Penpot library first, then added to `shared/tokens.ts`.
 - Text takes a `type-*` class. Font properties in CSS are rejected, because they would set one part of a type style on its own.
 - Write class names in full and choose between them. `bg-${color}` never reaches the CSS.
 - Icons are `<span class="i-symbols:cloud-off" aria-hidden="true">`, named after [Material Symbols](https://fonts.google.com/icons?icon.style=Rounded) with `-` for `_`. Each icon in use is an inline SVG in the CSS and takes the text color. The icon font would add 0.9 to 5 MB to the offline cache.

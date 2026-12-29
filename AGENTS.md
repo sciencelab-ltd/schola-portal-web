@@ -29,6 +29,7 @@ Rules that hold in all three repositories:
 | Task | Read |
 | --- | --- |
 | Pages, islands, styling, API calls, offline | [Frontend conventions](.agents/frontend-conventions.md) |
+| Colors, type, focus, touch, motion | [Design](DESIGN.md) |
 | How the parts fit together | [Architecture](docs/architecture.md), [diagrams](docs/diagrams/README.md) |
 | Tests | [Testing guidelines](.agents/testing-guidelines.md) |
 | Issues, branches, commits, releases | [Git conventions](.agents/git-conventions.md) |

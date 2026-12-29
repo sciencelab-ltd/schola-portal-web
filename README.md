@@ -11,7 +11,7 @@ Web front ends of OpenSchola, the student portal for THPT Chuyên Lương Văn C
 
 [Architecture](docs/architecture.md#folders) says what each folder holds.
 
-The repository holds the foundation. The features are not built yet, the app icons are placeholders and the colors wait for the approved LVC palette. The [diagrams](docs/diagrams/README.md) show how the parts work together.
+The repository holds the foundation. The features are not built yet and the app icons are placeholders. The [diagrams](docs/diagrams/README.md) show how the parts work together.
 
 ## Run locally
 
@@ -55,6 +55,7 @@ scripts/test-suite.sh e2e    # both images in a browser, with PostgreSQL 18 and 
 
 - [Architecture](docs/architecture.md)
 - [Diagrams](docs/diagrams/README.md) (Vietnamese)
+- [Design](DESIGN.md)
 - [Contributing](CONTRIBUTING.md)
 - [Repository settings](docs/repository-setup.md)
 
