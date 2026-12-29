@@ -1,0 +1,15 @@
+*
+!package.json
+!bun.lock
+!tsconfig.json
+!uno.config.ts
+!shared
+!cms
+!app
+!admin
+!nginx
+**/node_modules
+**/dist
+**/.astro
+**/.emdash
+**/.env*
