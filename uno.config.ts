@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, presetIcons, type Rule } from "unocss";
-import { colors, radius, spacing, typography } from "./shared/tokens.ts";
+import { colors, focus, radius, spacing, typography } from "./shared/tokens.ts";
 
 const entries = Object.entries;
 
@@ -89,7 +89,11 @@ export default defineConfig({
             .join(";")}}
         @media (prefers-color-scheme:dark){:root{${colorVariables(1)}}}
         *,::before,::after{box-sizing:border-box}
-        body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif}`,
+        body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+        :focus-visible{outline:${focus.width} solid var(--color-on-surface);outline-offset:${focus.offset}}
+        @media (prefers-reduced-motion:reduce){*,::before,::after{
+          animation-duration:.01ms!important;animation-iteration-count:1!important;
+          transition-duration:.01ms!important;scroll-behavior:auto!important}}`,
     },
   ],
 });

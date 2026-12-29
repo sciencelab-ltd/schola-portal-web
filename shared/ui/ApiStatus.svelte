@@ -33,7 +33,7 @@ onMount(check);
 
 <p
   role="status"
-  class="flex items-center gap-sm m-0 p-md rounded-md bg-surface-container text-on-surface-variant type-body-medium"
+  class="flex items-center gap-2 m-0 p-4 rounded-md bg-surface-container text-on-surface-variant type-body-medium"
 >
   <span class={views[status].icon} aria-hidden="true"></span>
   {views[status].text}

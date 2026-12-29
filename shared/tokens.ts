@@ -2,93 +2,90 @@
  * The only file that holds raw design values. uno.config.ts turns it into CSS variables and
  * classes, and the lint rules read the same list, so a value outside it cannot be used.
  *
- * PROVISIONAL: the LVC palette is not approved yet. These tones come from the Material 3
- * "tonal spot" scheme of a placeholder blue (#1b5eab). Replace `reference` when Penpot has them.
+ * Colors and typography: library "LVC" of the Penpot file "openschola", revision 465, read on
+ * 2026-12-29. DESIGN.md says how to update them.
  */
-const reference = {
-  primary: {
-    10: "#001b3c",
-    20: "#05305f",
-    30: "#254777",
-    40: "#3e5f90",
-    80: "#a8c8ff",
-    90: "#d5e3ff",
-    100: "#ffffff",
-  },
-  secondary: {
-    10: "#121c2b",
-    20: "#273141",
-    30: "#3d4758",
-    40: "#555f71",
-    80: "#bdc7dc",
-    90: "#d9e3f8",
-    100: "#ffffff",
-  },
-  error: {
-    10: "#410002",
-    20: "#690005",
-    30: "#93000a",
-    40: "#ba1a1a",
-    80: "#ffb4ab",
-    90: "#ffdad6",
-    100: "#ffffff",
-  },
-  neutral: {
-    6: "#111318",
-    10: "#191c20",
-    12: "#1d2024",
-    90: "#e1e2e9",
-    94: "#ededf4",
-    98: "#f9f9ff",
-  },
-  neutralVariant: { 30: "#43474e", 50: "#74777f", 60: "#8e9199", 80: "#c4c6cf" },
-} as const;
 
-const { primary, secondary, error, neutral, neutralVariant } = reference;
-
-/** Material 3 color roles: [light, dark]. */
+/** Material 3 color roles, and the two halves of a school day: [light, dark]. */
 export const colors = {
-  primary: [primary[40], primary[80]],
-  "on-primary": [primary[100], primary[20]],
-  "primary-container": [primary[90], primary[30]],
-  "on-primary-container": [primary[30], primary[90]],
-  secondary: [secondary[40], secondary[80]],
-  "on-secondary": [secondary[100], secondary[20]],
-  "secondary-container": [secondary[90], secondary[30]],
-  "on-secondary-container": [secondary[30], secondary[90]],
-  error: [error[40], error[80]],
-  "on-error": [error[100], error[20]],
-  "error-container": [error[90], error[30]],
-  "on-error-container": [error[30], error[90]],
-  surface: [neutral[98], neutral[6]],
-  "surface-container": [neutral[94], neutral[12]],
-  "on-surface": [neutral[10], neutral[90]],
-  "on-surface-variant": [neutralVariant[30], neutralVariant[80]],
-  outline: [neutralVariant[50], neutralVariant[60]],
-  "outline-variant": [neutralVariant[80], neutralVariant[30]],
+  primary: ["#004e88", "#a0c9ff"],
+  "on-primary": ["#ffffff", "#00325a"],
+  "primary-container": ["#0966ae", "#0966ae"],
+  "on-primary-container": ["#d0e2ff", "#d0e2ff"],
+  secondary: ["#49607d", "#b1c8ea"],
+  "on-secondary": ["#ffffff", "#1a324d"],
+  "secondary-container": ["#c4dcfe", "#344a67"],
+  "on-secondary-container": ["#4a617e", "#a3badb"],
+  tertiary: ["#793b00", "#ffb785"],
+  "on-tertiary": ["#ffffff", "#502500"],
+  "tertiary-container": ["#9d4e00", "#9d4e00"],
+  "on-tertiary-container": ["#ffdac3", "#ffdac3"],
+  error: ["#ba1a1a", "#ffb4ab"],
+  "on-error": ["#ffffff", "#690005"],
+  "error-container": ["#ffdad6", "#93000a"],
+  "on-error-container": ["#93000a", "#ffdad6"],
+  surface: ["#f8f9ff", "#101418"],
+  "surface-dim": ["#d8dae0", "#101418"],
+  "surface-bright": ["#f8f9ff", "#36393e"],
+  "surface-container-lowest": ["#ffffff", "#0b0e13"],
+  "surface-container-low": ["#f2f3fa", "#191c20"],
+  "surface-container": ["#eceef4", "#1d2025"],
+  "surface-container-high": ["#e6e8ee", "#272a2f"],
+  "surface-container-highest": ["#e1e2e9", "#32353a"],
+  "on-surface": ["#191c20", "#e1e2e9"],
+  "on-surface-variant": ["#414751", "#c1c7d2"],
+  outline: ["#717782", "#8b919c"],
+  "outline-variant": ["#c1c7d2", "#414751"],
+  "inverse-surface": ["#2e3136", "#e1e2e9"],
+  "inverse-on-surface": ["#eff0f7", "#2e3136"],
+  "inverse-primary": ["#a0c9ff", "#0061a7"],
+  "surface-tint": ["#0061a7", "#a0c9ff"],
+  scrim: ["#000000", "#000000"],
+  shadow: ["#000000", "#000000"],
+  morning: ["#ffe6a2", "#523f0c"],
+  "on-morning": ["#392a00", "#ffe6a2"],
+  afternoon: ["#d9e4ff", "#273f68"],
+  "on-afternoon": ["#102c56", "#d9e4ff"],
 } as const satisfies Record<string, readonly [light: string, dark: string]>;
 
-/** 4 px grid. */
+/** 4 px grid. The name is the number of steps: `gap-3` is 12 px. */
 export const spacing = {
-  xs: "0.25rem",
-  sm: "0.5rem",
-  md: "1rem",
-  lg: "1.5rem",
-  xl: "2rem",
+  1: "0.25rem",
+  2: "0.5rem",
+  3: "0.75rem",
+  4: "1rem",
+  5: "1.25rem",
+  6: "1.5rem",
+  8: "2rem",
 } as const;
 
+/** Material 3 shape scale: 4, 8, 12, 16 and 28 px. */
 export const radius = {
+  xs: "0.25rem",
   sm: "0.5rem",
   md: "0.75rem",
   lg: "1rem",
+  xl: "1.75rem",
   full: "9999px",
 } as const;
 
-/** Material 3 type scale: [font size, line height, weight]. */
+/** [font size, line height, weight]. BaseLayout.astro loads these weights. */
 export const typography = {
-  "headline-medium": ["1.75rem", "2.25rem", 400],
-  "title-large": ["1.375rem", "1.75rem", 400],
-  "body-large": ["1rem", "1.5rem", 400],
-  "body-medium": ["0.875rem", "1.25rem", 400],
-  "label-large": ["0.875rem", "1.25rem", 500],
+  "display-large": ["3.5625rem", 1.1, 700],
+  "display-small": ["2.25rem", 1.28, 700],
+  "headline-large": ["2rem", 1.28, 700],
+  "headline-medium": ["1.75rem", 1.28, 700],
+  "headline-small": ["1.5rem", 1.28, 700],
+  "title-large": ["1.375rem", 1.28, 600],
+  "title-medium": ["1rem", 1.28, 600],
+  "title-small": ["0.875rem", 1.28, 600],
+  "body-large": ["1rem", 1.28, 400],
+  "body-medium": ["0.875rem", 1.28, 400],
+  "body-small": ["0.75rem", 1.28, 400],
+  "label-large": ["0.875rem", 1.28, 500],
+  "label-medium": ["0.75rem", 1.28, 500],
+  "label-small": ["0.6875rem", 1.28, 500],
 } as const;
+
+/** The ring lies outside the element: `on-surface` on `primary` has too little contrast. */
+export const focus = { width: "3px", offset: "2px" } as const;
