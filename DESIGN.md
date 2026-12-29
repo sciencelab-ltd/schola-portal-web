@@ -32,4 +32,4 @@ The library "LVC" in the Penpot file "openschola" owns the colors and the type s
 
 ## Brand images
 
-The emblem of the school and the logo of Science Lab are in [`shared/assets/brand/`](shared/assets/brand/README.md), with the terms for using them. The icons of `app` stay neutral, because the emblem is only available at 112 px.
+The emblem of the school and the logo of Science Lab are in [`shared/assets/brand/`](shared/assets/brand/README.md), with the terms for using them. The emblem is the browser icon of all three sites and the app icon of `app`.

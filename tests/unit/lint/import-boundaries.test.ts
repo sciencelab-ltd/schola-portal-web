@@ -50,7 +50,7 @@ it.each([
   ["app/src/features/posts/a.ts", 'import "@openschola/shared/api/client.ts";\nimport "zod";'],
   ["shared/ui/A.svelte", '<script>import "../api/client.ts";</script>'],
   ["shared/ui/a.ts", 'import "../tokens.ts";'],
-  ["shared/ui/a.ts", 'import "../assets/brand/science-lab-128.png";'],
+  ["shared/ui/a.ts", 'import "../assets/brand/science-lab.svg";'],
   ["app/src/features/posts/A.astro", '<script>import "../../lib/a.ts";</script>'],
   ["app/src/pages/a.astro", '---\nimport "../features/posts";\n---\n'],
   ["cms/src/adapters/a.ts", 'import "./s3.ts";\nimport "../lib/a.ts";'],

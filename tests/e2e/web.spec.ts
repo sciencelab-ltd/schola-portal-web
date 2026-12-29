@@ -26,6 +26,28 @@ test("each host serves its own site with security headers", async ({ request, pa
   expect((await request.get("http://localhost:51115/health")).status()).toBe(200);
 });
 
+test("the browser icon and the icons of the installed app load at their size", async ({ page }) => {
+  const width = (src: string) =>
+    page.evaluate(async (url) => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return image.naturalWidth;
+    }, src);
+  for (const url of [app, admin]) {
+    await page.goto(url);
+    const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+    expect(await width(icon ?? "")).toBeGreaterThan(0);
+  }
+  await page.goto(app);
+  expect(await width("/apple-touch-icon.png")).toBe(180);
+  const { icons } = await (await page.request.get(`${app}/manifest.webmanifest`)).json();
+  expect(icons.map((icon: { purpose?: string }) => icon.purpose)).toContain("maskable");
+  for (const { src, sizes } of icons) {
+    expect(`${await width(src)}x${await width(src)}`).toBe(sizes);
+  }
+});
+
 test("only hashed files are cached for a year", async ({ page }) => {
   await page.goto(app);
   const cacheControl = (path: string) =>

@@ -11,7 +11,7 @@ Web front ends of OpenSchola, the student portal for THPT Chuyên Lương Văn C
 
 [Architecture](docs/architecture.md#folders) says what each folder holds.
 
-The repository holds the foundation. The features are not built yet and the app icons are placeholders. The [diagrams](docs/diagrams/README.md) show how the parts work together.
+The repository holds the foundation. The features are not built yet. The [diagrams](docs/diagrams/README.md) show how the parts work together.
 
 ## Run locally
 
