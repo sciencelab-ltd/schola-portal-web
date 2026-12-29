@@ -28,7 +28,8 @@ RUN apk upgrade --no-cache \
   && sed -i -e '/^user /d' -e 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf \
   && chown -R nginx:nginx /var/cache/nginx
 USER nginx
-LABEL org.opencontainers.image.title="OpenSchola web"
+LABEL org.opencontainers.image.title="OpenSchola web" \
+  org.opencontainers.image.licenses="AGPL-3.0-or-later"
 COPY nginx/ /etc/nginx/conf.d/
 COPY --from=static-build /src/app/dist /srv/app
 COPY --from=static-build /src/admin/dist /srv/admin
@@ -49,7 +50,8 @@ COPY --from=cms-build /src/cms/dist ./dist
 # Editor sessions are files here. Compose keeps them in a volume.
 RUN install -d -o node -g node node_modules/.astro
 USER node
-LABEL org.opencontainers.image.title="OpenSchola CMS"
+LABEL org.opencontainers.image.title="OpenSchola CMS" \
+  org.opencontainers.image.licenses="AGPL-3.0-or-later"
 EXPOSE 4321
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:4321/_emdash/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
