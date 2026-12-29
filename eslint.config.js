@@ -2,8 +2,9 @@ import * as typescript from "@typescript-eslint/parser";
 import * as astro from "astro-eslint-parser";
 import * as svelte from "svelte-eslint-parser";
 import { designTokens } from "./lint/design-tokens.ts";
+import { importBoundaries } from "./lint/import-boundaries.ts";
 
-// ESLint only guards the design tokens. Biome does the formatting and the general rules.
+// ESLint only runs the rules of this repository. Biome does the formatting and the general rules.
 const languages = [
   ["{shared,cms,app,admin}/**/*.ts", typescript],
   ["{shared,cms,app,admin}/**/*.astro", astro],
@@ -13,12 +14,18 @@ const languages = [
 /** @type {import("eslint").Linter.Config[]} */
 export default [
   {
-    ignores: ["**/dist", "**/.astro", "**/.emdash", "reports", "shared/tokens.ts"],
+    ignores: ["**/dist", "**/.astro", "**/.emdash", "reports", "shared/api/generated"],
   },
   ...languages.map(([files, parser]) => ({
     files: [files],
     languageOptions: { parser, parserOptions: { parser: typescript } },
-    plugins: { openschola: { rules: { "design-tokens": designTokens } } },
-    rules: { "openschola/design-tokens": "error" },
+    plugins: {
+      openschola: {
+        rules: { "design-tokens": designTokens, "import-boundaries": importBoundaries },
+      },
+    },
+    rules: { "openschola/design-tokens": "error", "openschola/import-boundaries": "error" },
   })),
+  // The one file with raw values.
+  { files: ["shared/tokens.ts"], rules: { "openschola/design-tokens": "off" } },
 ];

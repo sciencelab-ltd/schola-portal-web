@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { apiRequest } from "../../shared/api.ts";
+import { apiRequest } from "../../../../shared/api/client.ts";
 
 const anything = z.unknown();
 

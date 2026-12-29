@@ -1,8 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import { z } from "zod";
-import { apiRequest } from "./api.ts";
-import { ApiProblemError } from "./errors.ts";
+import { apiRequest } from "../api/client.ts";
+import { ApiProblemError } from "../api/errors.ts";
 
 const views = {
   checking: { icon: "i-symbols:sync", text: "Đang kiểm tra kết nối máy chủ…" },

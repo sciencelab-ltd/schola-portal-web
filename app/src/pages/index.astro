@@ -1,15 +1,10 @@
 ---
-import ApiStatus from "@openschola/shared/ApiStatus.svelte";
-import Layout from "@openschola/shared/Layout.astro";
+import ApiStatus from "@openschola/shared/ui/ApiStatus.svelte";
+import AppLayout from "../layouts/AppLayout.astro";
 ---
 
-<Layout title="OpenSchola">
-  <Fragment slot="head">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <script is:inline defer src="/registerSW.js"></script>
-  </Fragment>
+<AppLayout title="OpenSchola">
   <h1 class="m-0 type-headline-medium">OpenSchola</h1>
   <p class="m-0">Ứng dụng cho học sinh đang được xây dựng.</p>
   <ApiStatus client:load />
-</Layout>
+</AppLayout>

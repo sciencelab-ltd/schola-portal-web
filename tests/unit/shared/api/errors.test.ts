@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ApiProblemError, parseApiError } from "../../shared/errors.ts";
+import { ApiProblemError, parseApiError } from "../../../../shared/api/errors.ts";
 
 describe("core/errors", () => {
   it("parses RFC 9457 application/problem+json responses", async () => {

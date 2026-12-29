@@ -1,7 +1,7 @@
 import { ESLint } from "eslint";
 import stylelint from "stylelint";
 import { expect, it } from "vitest";
-import { colors } from "../../shared/tokens.ts";
+import { colors } from "../../../shared/tokens.ts";
 
 const eslint = new ESLint();
 
