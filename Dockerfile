@@ -39,6 +39,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 FROM node:26.15.1-trixie-slim AS cms
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
 WORKDIR /srv/cms
+# Only node runs here. npm brings its own dependencies, and their vulnerabilities.
+RUN rm -r /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 # Vite bundles everything except the few packages under "dependencies" in cms/package.json.
 COPY --from=cms-build /src/node_modules /srv/node_modules
 COPY --from=cms-build /src/cms/node_modules ./node_modules
