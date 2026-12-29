@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Run one test lane: `unit` needs nothing, `e2e` builds the images and starts them with Docker.
+set -euo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+lane="${1:-unit}"
+if (( $# > 0 )); then
+  shift
+fi
+
+case "$lane" in
+  unit)
+    exec bun run test "$@"
+    ;;
+  e2e)
+    compose=(docker compose --env-file tests/e2e/e2e.env -f compose.yml -f tests/e2e/compose.yml)
+    cleanup() {
+      status=$?
+      if (( status != 0 )); then
+        "${compose[@]}" logs --tail 50
+      fi
+      "${compose[@]}" down --volumes --remove-orphans
+    }
+    trap cleanup EXIT
+    # The CMS setup test needs an empty database.
+    "${compose[@]}" down --volumes --remove-orphans
+    "${compose[@]}" up --build --wait
+    bun run test:e2e "$@"
+    ;;
+  *)
+    echo "Usage: scripts/test-suite.sh [unit|e2e] [runner args...]" >&2
+    exit 2
+    ;;
+esac
