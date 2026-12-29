@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run one test lane: `unit` needs nothing, `e2e` builds the images and starts them with Docker.
+# Run one test lane: `unit` needs nothing, `e2e` builds the sites and runs the CMS with Docker.
 set -euo pipefail
 
 cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
@@ -29,6 +29,7 @@ case "$lane" in
     # The CMS setup test needs an empty database.
     "${compose[@]}" down --volumes --remove-orphans
     "${compose[@]}" up --build --wait
+    bun run --filter '@openschola/a*' build
     bun run test:e2e "$@"
     ;;
   *)

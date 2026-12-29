@@ -14,28 +14,10 @@ COPY admin/package.json admin/
 RUN bun install --frozen-lockfile
 COPY . .
 
-FROM builder AS static-build
-RUN bun run --filter '@openschola/a*' build
-
 FROM builder AS cms-build
 RUN bun run --cwd cms build \
   && rm -rf node_modules */node_modules \
   && bun install --frozen-lockfile --production --filter @openschola/cms
-
-FROM nginx:1.30.7-alpine-slim AS web
-# Patch Alpine packages newer than the base image, then let Nginx run without root.
-RUN apk upgrade --no-cache \
-  && sed -i -e '/^user /d' -e 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf \
-  && chown -R nginx:nginx /var/cache/nginx
-USER nginx
-LABEL org.opencontainers.image.title="OpenSchola web" \
-  org.opencontainers.image.licenses="AGPL-3.0-or-later"
-COPY nginx/ /etc/nginx/conf.d/
-COPY --from=static-build /src/app/dist /srv/app
-COPY --from=static-build /src/admin/dist /srv/admin
-EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/health || exit 1
 
 FROM node:26.15.1-trixie-slim AS cms
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321

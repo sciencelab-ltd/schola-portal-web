@@ -73,5 +73,5 @@ jobs:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
-      - name: Build both images and test them in a browser
+      - name: Build the sites and the CMS image, and test them in a browser
         run: scripts/test-suite.sh e2e

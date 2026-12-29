@@ -17,7 +17,7 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 
 ## 1. Từ mã nguồn tới image
 
-![Token đi qua UnoCSS và lint, dùng chung cho cms, app, admin; cms thành một image Node, app và admin gộp vào một image Nginx](previews/frontend-architecture-build.drawio.png)
+![Token đi qua UnoCSS và lint, dùng chung cho cms, app, admin; cms thành một image Node, app và admin thành file tĩnh](previews/frontend-architecture-build.drawio.png)
 
 *Trang "1. Từ mã nguồn tới image".*
 
@@ -25,7 +25,7 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 
 **React chỉ có trong `cms`,** vì trang soạn bài của EmDash cần. `app` và `admin` không cài React nên không thể lỡ import.
 
-**`app` và `admin` build một lần rồi thành file tĩnh.** Hai phần nằm chung một image. Sửa giao diện không phải deploy lại `api` hay `cms`.
+**`app` và `admin` build một lần rồi thành file tĩnh trên Cloudflare.** Sửa giao diện không phải deploy lại `api` hay `cms`.
 
 ## 2. Đường đi của một request
 
@@ -33,7 +33,7 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 
 *Trang "2. Đường đi của một request".*
 
-**`cloudflared` chia đường, không phải Nginx.** Host `app` và `admin` có hai đích: `/api/*` tới `api`, còn lại tới `web`. Request `/api` nào lọt vào Nginx là cấu hình sai, và nhận 404 dạng `application/problem+json`.
+**Trang và API chung tên miền, khác đích.** Trên host `app` và `admin`, Cloudflare gửi file tĩnh, còn `/api/*` đi qua Tunnel tới `api`. Nhờ chung tên miền nên không cần CORS.
 
 **Ảnh trong bài đi qua `cms`.** Trình duyệt không tới được cổng S3, nên cả tải lên lẫn xem ảnh đều qua `cms`. Khách cũng cần xem ảnh, vì vậy Access phải bỏ qua đường dẫn `/_emdash/api/media/file/*`.
 
@@ -58,7 +58,7 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 - Bản chỉnh sửa được: [frontend-architecture.drawio](frontend-architecture.drawio)
 - Lý do của từng quyết định, và mỗi thư mục chứa gì: [Architecture](../../architecture.md)
 - Code của trang 1: [tokens.ts](../../../shared/tokens.ts), [uno.config.ts](../../../uno.config.ts), [lint/design-tokens.ts](../../../lint/design-tokens.ts), [Dockerfile](../../../Dockerfile)
-- Code của trang 2: [nginx/default.conf](../../../nginx/default.conf), [adapter S3](../../../cms/src/adapters/s3.ts)
+- Code của trang 2: [wrangler.jsonc của app](../../../app/wrangler.jsonc), [adapter S3](../../../cms/src/adapters/s3.ts)
 - Code của trang 3: [astro.config.ts của app](../../../app/astro.config.ts), [client.ts](../../../shared/api/client.ts)
 - Mã R, T lấy từ đặc tả thí điểm OpenSchola tại LVC, phiên bản 2.0
 - Icon: Fluent UI System Icons của Microsoft, giấy phép MIT, xem [fluent.LICENSE.txt](fluent.LICENSE.txt)

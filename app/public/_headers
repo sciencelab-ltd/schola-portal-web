@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# No long Cache-Control for /_astro/*: Cloudflare would also put it on the 404 of a file that is
+# missing for a moment during a deployment, and the browser would remember that.

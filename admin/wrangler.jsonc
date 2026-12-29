@@ -1,0 +1,13 @@
+{
+  // Cloudflare serves the built files of this site. There is no Worker code, so requests are free.
+  // The routes belong to an environment and are set in schola-portal-infra, docs/cloudflare.md.
+  "name": "openschola-admin",
+  "compatibility_date": "2026-12-15",
+  // Both addresses would be public, outside Cloudflare Access.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
