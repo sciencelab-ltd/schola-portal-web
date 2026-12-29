@@ -14,7 +14,7 @@ updates:
       include: scope
     groups:
       # Major updates stay in their own pull requests.
-      frontend-minor-patch:
+      npm-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
   - package-ecosystem: github-actions
@@ -40,6 +40,12 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    ignore:
+      # The major versions follow the engines and packageManager fields in package.json.
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+      - dependency-name: oven/bun
+        update-types: [version-update:semver-major]
   - package-ecosystem: pre-commit
     directory: /
     schedule:
