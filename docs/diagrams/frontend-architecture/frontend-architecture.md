@@ -1,6 +1,6 @@
 # Kiến trúc frontend
 
-Dành cho người viết code trong repo này. Đọc xong, bạn biết sửa màu hay thêm một island ở đâu, một request đi tới container nào, và dữ liệu nào nằm lại trên máy học sinh.
+Dành cho người viết code trong repo này. Đọc xong, bạn biết sửa màu ở đâu, một request đi tới container nào, và dữ liệu nào nằm lại trên máy học sinh.
 
 Khung của ba phần, hai image và lint token đã có code và test. Chỗ ghi "Dự kiến" trong hình chưa có code. Tunnel và Access thuộc repo infra.
 
@@ -29,7 +29,7 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 
 ## 2. Đường đi của một request
 
-![www tới cms; app và admin lấy file tĩnh từ web và gọi /api tới api; trang soạn bài và admin qua Cloudflare Access trước](previews/frontend-architecture-request.drawio.png)
+![www tới cms; app và admin lấy file tĩnh từ web và gọi /api tới api; trang soạn bài và admin qua Cloudflare Access trước; api dự kiến gọi cms để tìm đề thi công khai](previews/frontend-architecture-request.drawio.png)
 
 *Trang "2. Đường đi của một request".*
 
@@ -37,7 +37,7 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 
 **Ảnh trong bài đi qua `cms`.** Trình duyệt không tới được cổng S3, nên cả tải lên lẫn xem ảnh đều qua `cms`. Khách cũng cần xem ảnh, vì vậy Access phải bỏ qua đường dẫn `/_emdash/api/media/file/*`.
 
-**`cms` không đọc dữ liệu của `api`.** CMS có lỗi thì cũng không có đường vào lịch hay sổ điểm.
+**`cms` không đọc dữ liệu của `api`.** CMS có lỗi thì cũng không có đường vào lịch hay sổ điểm. Chiều ngược lại là dự kiến: `api` hỏi `cms` qua mạng Docker để tìm đề thi công khai, `cms` tìm không dấu và chỉ trả bài đã đăng. `api` không đọc thẳng database `schola_cms`.
 
 ## 3. Bên trong trình duyệt
 
@@ -56,9 +56,9 @@ Mũi tên xuất phát từ viền khung áp dụng cho mọi thứ trong khung.
 ## Nguồn
 
 - Bản chỉnh sửa được: [frontend-architecture.drawio](frontend-architecture.drawio)
-- Lý do của từng quyết định: [Architecture](../../architecture.md)
+- Lý do của từng quyết định, và mỗi thư mục chứa gì: [Architecture](../../architecture.md)
 - Code của trang 1: [tokens.ts](../../../shared/tokens.ts), [uno.config.ts](../../../uno.config.ts), [lint/design-tokens.ts](../../../lint/design-tokens.ts), [Dockerfile](../../../Dockerfile)
 - Code của trang 2: [nginx/default.conf](../../../nginx/default.conf), [adapter S3](../../../cms/src/adapters/s3.ts)
-- Code của trang 3: [astro.config.ts của app](../../../app/astro.config.ts), [api.ts](../../../shared/api.ts)
+- Code của trang 3: [astro.config.ts của app](../../../app/astro.config.ts), [client.ts](../../../shared/api/client.ts)
 - Mã R, T lấy từ đặc tả thí điểm OpenSchola tại LVC, phiên bản 2.0
 - Icon: Fluent UI System Icons của Microsoft, giấy phép MIT, xem [fluent.LICENSE.txt](fluent.LICENSE.txt)

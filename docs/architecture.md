@@ -2,9 +2,47 @@
 
 The [diagrams](diagrams/README.md) show the parts, one page of `app` at work, and the path from a design token to a class. This page holds the decisions behind them.
 
+## Folders
+
+| Folder | Holds | Does not hold | Imported from |
+| --- | --- | --- | --- |
+| `shared/tokens.ts` | Colors, spacing, radius, type sizes | Anything computed from them, which is in `uno.config.ts` | Anywhere |
+| `shared/ui/` | Layout and components that two workspaces use | Components of one workspace | All workspaces |
+| `shared/api/` | API client, error type, types generated from OpenAPI in `generated/` | Calls that belong to one feature | `shared/ui/`, all workspaces |
+| `*/src/pages/` | Routes: each file is a URL. A page puts features together | Logic, API calls | Nowhere |
+| `*/src/layouts/` | Frame around the pages: head, navigation | Content of one page | `pages` |
+| `*/src/features/<name>/` | Everything of one feature: islands, API calls, logic, its own stores | Code of another feature | `pages`, `layouts`, itself |
+| `*/src/components/` | Interface parts without knowledge of a feature | API calls, shared state | `pages`, `layouts`, `features` |
+| `*/src/stores/` | State that two features share | State of one feature | All of the above |
+| `cms/src/plugins/` | EmDash plugins of ours | Changes to EmDash itself | `astro.config.ts`, `components` and above |
+| `cms/src/adapters/` | Database and storage adapters, which read the environment at start | Settings fixed at build time | `astro.config.ts` |
+| `*/src/lib/` | Plain TypeScript that several folders use | Astro, Svelte, state | All of the above |
+
+Rules that `scripts/verify.sh` and CI check with [`lint/import-boundaries.ts`](../lint/import-boundaries.ts):
+
+- `app`, `admin` and `cms` never import each other. They only import `shared`, which imports none of them.
+- Inside a workspace, code imports from its own folder or from one further down the table, never up.
+- One feature never imports another. A page combines them, and what they share moves to `stores/`, `components/` or `lib/`.
+- A folder that is not in the table is an error. To add one, change the table and the rule in the same pull request.
+
+A folder with only a `.gitkeep` waits for the features in the specification:
+
+| Folder | Features |
+| --- | --- |
+| `app/src/features/account/` | Join a class, consent, delete own data (F01, F01a, F07a) |
+| `app/src/features/schedule/` | Timetable, exams, changes, conflicts, reports of errors (F03, F04 to F04c, F10, F12) |
+| `app/src/features/posts/` | News and documents of a group, search (F06, F09) |
+| `app/src/features/groups/` | Members and handover (F08) |
+| `app/src/features/notifications/` | Push and the list of notices (F05) |
+| `app/src/features/gradebook/` | Encrypted gradebook (F07) |
+| `admin/src/features/exceptions/` | Exceptions that need a person (F08a) |
+
+What comes next for a student (F02) is a page that combines `schedule` and `posts`. The tests in `tests/unit/` follow the same folders.
+
 ## Three parts, two images
 
 - `cms` renders the public pages for each request and serves the editor under `/_emdash`. EmDash needs a server, so it runs on Node, with its own database and bucket. It never reads the data of the API.
+- Planned: `api` asks `cms` for published exam papers over `http://cms:4321`, inside the Docker network. `cms` does the search without accents, for visitors and for `api`, and returns published posts only. `api` never reads the database `schola_cms`. Nothing of this is built, and the endpoint has no name yet.
 - `app` and `admin` are built to static files once. Nginx sends them, so a change to the interface does not redeploy the API, and a later mobile app can use the same files.
 - Nginx only sends files. The tunnel routes `/api/*` on the `app` and `admin` hosts to `api`. A request for `/api` that reaches Nginx is a routing mistake, and it answers 404 as `application/problem+json`, never with a page.
 

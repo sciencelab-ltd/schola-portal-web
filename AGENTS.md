@@ -37,6 +37,7 @@ Rules that hold in all three repositories:
 
 - Use Bun to install libraries and Node to run the code and the tests.
 - React belongs to `cms` only, because EmDash needs it. Interactive parts of ours are Svelte 5 islands.
+- Put code in the [folders of the architecture](docs/architecture.md#folders). Lint rejects an unknown folder, an import between workspaces and an import between features.
 - Every color, spacing, radius and type size comes from `shared/tokens.ts`. Lint rejects anything else.
 - Design for phones first. `app` must still open offline, and the service worker never handles `/api`.
 - `app` and `admin` are static files. Everything in them is public, so never put a secret there.

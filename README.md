@@ -9,6 +9,8 @@ Web front ends of OpenSchola, the student portal for THPT Chuyên Lương Văn C
 | `admin` | Administration, Astro with Svelte 5 | Static files in image `web` |
 | `shared` | Design tokens, layout, API client | Built into the others |
 
+[Architecture](docs/architecture.md#folders) says what each folder holds.
+
 The repository holds the foundation. The features are not built yet, the app icons are placeholders and the colors wait for the approved LVC palette. The [diagrams](docs/diagrams/README.md) show how the parts work together.
 
 ## Run locally
@@ -24,7 +26,14 @@ bun run dev:cms      # http://localhost:4321
 
 `app` and `admin` pass `/api` on to `http://localhost:1114`, where schola-portal-api listens. They also open without it.
 
-`cms` needs PostgreSQL and S3 from schola-portal-infra. Copy the `cms` part of [`.env.example`](.env.example) to `cms/.env` and use addresses that this machine can reach. The editor is at `/_emdash/admin`.
+`cms` needs PostgreSQL and S3 from schola-portal-infra, which opens both on this machine in development. Copy the `cms` part of [`.env.example`](.env.example) to `cms/.env`, fill in the passwords and change the two addresses:
+
+```dotenv
+DATABASE_URL=postgres://schola_cms:CHANGE_ME@localhost:5432/schola_cms
+S3_ENDPOINT=http://localhost:7070
+```
+
+The editor is at <http://localhost:4321/_emdash/admin>.
 
 With Docker, on the network that schola-portal-infra creates:
 
@@ -51,4 +60,4 @@ scripts/test-suite.sh e2e    # both images in a browser, with PostgreSQL 18 and 
 
 ## License
 
-[AGPL-3.0](LICENSE). The repository tooling started from [ai-engineering-frontend-template](https://github.com/vanlinhtruongdang/ai-engineering-frontend-template), MIT, © 2026 Frontend Template Maintainers. Be Vietnam Pro is under the [SIL Open Font License](https://github.com/bettergui/BeVietnamPro/blob/main/OFL.txt), Material Symbols under [Apache-2.0](https://github.com/google/material-design-icons/blob/master/LICENSE), and the icons in the diagrams are from Microsoft under the [MIT license](docs/diagrams/frontend-architecture/fluent.LICENSE.txt).
+[AGPL-3.0-or-later](LICENSE). The repository tooling started from [ai-engineering-frontend-template](https://github.com/vanlinhtruongdang/ai-engineering-frontend-template), MIT, © 2026 Frontend Template Maintainers. Be Vietnam Pro is under the [SIL Open Font License](https://github.com/bettergui/BeVietnamPro/blob/main/OFL.txt), Material Symbols under [Apache-2.0](https://github.com/google/material-design-icons/blob/master/LICENSE), and the icons in the diagrams are from Microsoft under the [MIT license](docs/diagrams/frontend-architecture/fluent.LICENSE.txt).

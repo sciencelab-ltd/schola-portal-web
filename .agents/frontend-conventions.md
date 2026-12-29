@@ -2,16 +2,16 @@
 
 ## Where code goes
 
-- `app/`, `admin/`: Astro pages that build to static files. `cms/`: Astro on Node with EmDash.
-- `shared/`: what at least two of them use: tokens, layout, API client, error type.
-- Keep a feature next to the pages that use it. Move it to `shared/` when a second workspace needs it.
+- The [folder table](../docs/architecture.md#folders) says what each folder holds and who may import it. Lint rejects another folder and an import in the wrong direction; [`import-boundaries.test.ts`](../tests/unit/lint/import-boundaries.test.ts) holds the examples that must fail.
+- Start in the folder of the feature. Move code to `components/`, `stores/` or `lib/` when a second feature needs it, and to `shared/` when a second workspace does.
+- Delete the `.gitkeep` when the first file arrives. Do not add empty files or layers for later.
 - Keep domain logic in plain `.ts` files without Astro or Svelte, so it can be tested on Node.
 
 ## Pages and islands
 
 - Start with HTML in an `.astro` file. Add a Svelte 5 island only for a part that reacts to the user.
 - Static pages cannot have a path per record. Put what identifies the view in the query string, for example `/lich?ngay=2027-01-04`, so the link can be shared and still opens offline.
-- State that one component uses stays in it. Add Nano Stores when two islands on a page share state.
+- State that one component uses stays in it. Add Nano Stores when two islands on a page share state, in the feature that owns it.
 - Prefer a native element. Add Ark UI for a complex widget, and use Zag.js directly only when Ark UI is not enough; write down why.
 - React stays in `cms`, for EmDash. The isolated installs of Bun keep the other workspaces from importing it.
 
@@ -21,14 +21,14 @@
 - Need a class? Add it to `uno.config.ts`. Need a value? It must be approved in the design first, then added to `shared/tokens.ts`.
 - Write class names in full and choose between them. `bg-${color}` never reaches the CSS.
 - Icons are `<span class="i-symbols:cloud-off" aria-hidden="true">`, named after [Material Symbols](https://fonts.google.com/icons?icon.style=Rounded) with `-` for `_`. Each icon in use is an inline SVG in the CSS and takes the text color. The icon font would add 0.9 to 5 MB to the offline cache.
-- ESLint checks the tokens in Astro, Svelte and TypeScript, Stylelint in CSS. Biome formats and does the general rules. [`design-tokens.test.ts`](../tests/unit/design-tokens.test.ts) holds the examples that must fail.
+- ESLint checks the tokens in Astro, Svelte and TypeScript, Stylelint in CSS. Biome formats and does the general rules. [`design-tokens.test.ts`](../tests/unit/lint/design-tokens.test.ts) holds the examples that must fail.
 - A position that a library computes at run time may need an inline style. Disable the rule on that line and say why.
 
 ## Calling the API
 
-- Use `apiRequest()` from [`shared/api.ts`](../shared/api.ts) with a path such as `/api/v1/health`. The API is on the same origin, in development through the Vite proxy, so there is no base URL to configure.
+- Use `apiRequest()` from [`shared/api/client.ts`](../shared/api/client.ts) with a path such as `/api/v1/health`. The API is on the same origin, in development through the Vite proxy, so there is no base URL to configure.
 - Pass a Zod schema for every response that the page reads. Failures arrive as `ApiProblemError`; show its `requestId`.
-- `bun run api:types` writes the types of the API to `shared/api-schema.d.ts` from `openapi.json` in a checkout of schola-portal-api next to this one (`OPENAPI=<path or URL>` for another place). Commit the result.
+- `bun run api:types` writes the types of the API to `shared/api/generated/schema.d.ts` from `openapi.json` in a checkout of schola-portal-api next to this one (`OPENAPI=<path or URL>` for another place). Commit the result.
 
 ## Offline and private data
 
