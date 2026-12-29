@@ -43,7 +43,7 @@ test("the browser icon and the icons of the installed app load at their size", a
   }
 });
 
-test("only hashed files are cached for a year", async ({ page }) => {
+test("the browser checks every file again, a missing one too", async ({ page }) => {
   await page.goto(app);
   const cacheControl = (path: string) =>
     page.evaluate(async (url) => {
@@ -52,9 +52,10 @@ test("only hashed files are cached for a year", async ({ page }) => {
     }, path);
   const css = await page.locator('link[rel="stylesheet"]').first().getAttribute("href");
 
-  expect(await cacheControl(css ?? "")).toEqual([200, "public, max-age=31536000, immutable"]);
-  expect(await cacheControl("/sw.js")).toEqual([200, "public, max-age=0, must-revalidate"]);
+  const checkAgain = "public, max-age=0, must-revalidate";
+  expect(await cacheControl(css ?? "")).toEqual([200, checkAgain]);
+  expect(await cacheControl("/sw.js")).toEqual([200, checkAgain]);
   const [status, missing] = await cacheControl("/_astro/missing.js");
   expect(status).toBe(404);
-  expect(missing ?? "").not.toContain("immutable");
+  expect(missing ?? "").not.toMatch(/max-age=[1-9]/);
 });

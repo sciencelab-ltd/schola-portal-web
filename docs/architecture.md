@@ -71,11 +71,7 @@ What comes next for a student (F02) is a page that combines `schedule` and `post
 
 ## Caching
 
-| Files | `Cache-Control` | Why |
-| --- | --- | --- |
-| `/_astro/*` | One year, `immutable` | The name contains a hash of the content |
-| Pages, `sw.js`, manifest | `public, max-age=0, must-revalidate`, the default of Cloudflare | The browser asks each time, so a release shows at once |
-| Errors | Never `immutable` | A missing file must not be remembered for a year |
+Every file of `app` and `admin` keeps the default of Cloudflare, `public, max-age=0, must-revalidate`: the browser asks each time and gets a short answer when nothing changed. A rule in `_headers` that caches `/_astro/*` for a year would also apply to the 404 of a file that is missing for a moment during a deployment.
 
 The service worker of `app` stores the built pages, scripts, styles and fonts. It has no route for `/api` and no fallback page, because a fallback would answer for `/api` too.
 
