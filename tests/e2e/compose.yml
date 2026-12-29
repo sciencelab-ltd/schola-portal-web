@@ -1,0 +1,36 @@
+# Throwaway backing services for the browser tests, in memory. Same versions as schola-portal-infra.
+services:
+  postgres:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_USER: schola_cms
+      POSTGRES_PASSWORD: test
+    networks: [infra]
+    tmpfs: /var/lib/postgresql
+    healthcheck:
+      # Over TCP: the temporary server that prepares the data listens on the Unix socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "schola_cms"]
+      interval: 1s
+      timeout: 5s
+      retries: 30
+
+  s3:
+    image: versity/versitygw:v1.12.0
+    # A bucket is a directory under the data directory.
+    entrypoint: ["sh", "-c", "mkdir -p /data/cms-media && exec versitygw --port :7070 posix /data"]
+    environment:
+      ROOT_ACCESS_KEY: test
+      ROOT_SECRET_KEY: test-secret
+    networks: [infra]
+    tmpfs: /data
+
+  cms:
+    depends_on:
+      postgres: { condition: service_healthy }
+      s3: { condition: service_started }
+    healthcheck:
+      interval: 2s
+
+networks:
+  infra: !override
+    driver: bridge

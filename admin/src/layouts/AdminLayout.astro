@@ -1,0 +1,12 @@
+---
+import BaseLayout from "@openschola/shared/ui/BaseLayout.astro";
+
+interface Props {
+  title: string;
+}
+---
+
+<BaseLayout title={Astro.props.title}>
+  <meta slot="head" name="robots" content="noindex" />
+  <slot />
+</BaseLayout>

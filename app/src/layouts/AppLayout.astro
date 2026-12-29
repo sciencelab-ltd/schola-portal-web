@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@openschola/shared/ui/BaseLayout.astro";
+
+interface Props {
+  title: string;
+}
+---
+
+<BaseLayout title={Astro.props.title}>
+  <Fragment slot="head">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline defer src="/registerSW.js"></script>
+  </Fragment>
+  <slot />
+</BaseLayout>

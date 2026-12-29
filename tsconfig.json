@@ -1,0 +1,9 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "types": ["node"]
+  },
+  "files": ["uno.config.ts", "playwright.config.ts", "stylelint.config.ts", "vitest.config.ts"],
+  "include": ["tests", "lint"]
+}

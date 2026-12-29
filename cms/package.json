@@ -1,0 +1,32 @@
+{
+  "name": "@openschola/cms",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "typecheck": "astro check --minimumFailingSeverity warning",
+    "start": "node dist/server/entry.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1195.0",
+    "@aws-sdk/s3-request-presigner": "^3.1195.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.0"
+  },
+  "emdash": {
+    "seed": "seed/seed.json"
+  },
+  "devDependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/react": "^7.1.11",
+    "@openschola/shared": "workspace:*",
+    "@unocss/astro": "^66.14.0",
+    "astro": "^7.5.3",
+    "emdash": "^1.8.0"
+  }
+}

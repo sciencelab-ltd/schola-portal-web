@@ -1,0 +1,10 @@
+---
+import ApiStatus from "@openschola/shared/ui/ApiStatus.svelte";
+import AppLayout from "../layouts/AppLayout.astro";
+---
+
+<AppLayout title="OpenSchola">
+  <h1 class="m-0 type-headline-medium">OpenSchola</h1>
+  <p class="m-0">Ứng dụng cho học sinh đang được xây dựng.</p>
+  <ApiStatus client:load />
+</AppLayout>

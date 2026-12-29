@@ -1,0 +1,20 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": { "name": "OpenSchola", "description": "Khung nội dung ban đầu, chưa có bài viết" },
+  "settings": { "title": "OpenSchola", "tagline": "Bảng tin công khai" },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Tin",
+      "labelSingular": "Tin",
+      "urlPattern": "/tin/{slug}",
+      "supports": ["drafts", "revisions", "preview", "seo"],
+      "fields": [
+        { "slug": "title", "label": "Tiêu đề", "type": "string", "required": true },
+        { "slug": "featured_image", "label": "Ảnh đại diện", "type": "image" },
+        { "slug": "content", "label": "Nội dung", "type": "portableText" }
+      ]
+    }
+  ]
+}
