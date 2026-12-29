@@ -12,6 +12,8 @@ const utilityPrefix = /(?:^|\s)(?:[\w-]+-|i-symbols:)$/;
 const rawColor =
   /#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})\b|\b(?:rgb|hsl|hwb|lab|lch|oklab|oklch)a?\(/i;
 const paintAttributes = /^(?:fill|stroke|color|bgcolor|stop-color|flood-color|lighting-color)$/i;
+/** Their argument is a CSS selector, where `#add` is an ID. */
+const selectorMethods = /^(?:querySelector(?:All)?|closest|matches)$/;
 const inheritedPaint = /^(?:none|currentColor|inherit|transparent|url\(#[\w-]+\))$/i;
 
 function attributeName(node: Node): string | undefined {
@@ -54,7 +56,10 @@ export const designTokens: Rule.RuleModule = {
         }
         return;
       }
-      if (attribute !== "href" && rawColor.test(value)) {
+      const isSelector =
+        node.parent.type === "CallExpression" &&
+        selectorMethods.test(node.parent.callee.property?.name ?? "");
+      if (attribute !== "href" && !isSelector && rawColor.test(value)) {
         context.report({ node, messageId: "color", data: { value } });
         return;
       }
