@@ -40,18 +40,18 @@ A folder with only a `.gitkeep` waits for the features in the specification:
 
 What comes next for a student (F02) is a page that combines `schedule` and `posts`. The tests in `tests/unit/` follow the same folders.
 
-## Three parts, two images
+## Three parts, one image
 
 - `cms` renders the public pages for each request and serves the editor under `/_emdash`. EmDash needs a server, so it runs on Node, with its own database and bucket. It never reads the data of the API.
 - Planned: `api` asks `cms` for published exam papers over `http://cms:4321`, inside the Docker network. `cms` does the search without accents, for visitors and for `api`, and returns published posts only. `api` never reads the database `schola_cms`. Nothing of this is built, and the endpoint has no name yet.
-- `app` and `admin` are built to static files once. Nginx sends them, so a change to the interface does not redeploy the API, and a later mobile app can use the same files.
-- Nginx only sends files. The tunnel routes `/api/*` on the `app` and `admin` hosts to `api`. A request for `/api` that reaches Nginx is a routing mistake, and it answers 404 as `application/problem+json`, never with a page.
-
-`web` chooses the site by the start of the host name: `app.` or `app-`, `admin.` or `admin-`. Any other host gets 404, except `/health`.
+- `app` and `admin` are built to static files once. Cloudflare serves them as [static assets of a Worker](https://developers.cloudflare.com/workers/static-assets/) without Worker code, which is free and takes no memory on the VPS. A change to the interface does not redeploy the API, and a later mobile app can use the same files.
+- They hold no student data. The files are ordinary, so any web server can send them if the project leaves Cloudflare.
+- `/api/*` on the `app` and `admin` hosts skips the Worker and reaches `api` through the tunnel. The routes are described in schola-portal-infra.
+- Whoever can deploy `app` can read grades before they are encrypted. Keep the deployment token in a protected GitHub environment that needs the approval of a second person.
 
 ## Configuration
 
-`app` and `admin` have no settings. The API is on their own origin, so one image runs everywhere.
+`app` and `admin` have no settings. The API is on their own origin, so one build runs everywhere. `wrangler.jsonc` in each folder says how Cloudflare serves the files, and `public/_headers` holds the response headers.
 
 `cms` reads these variables when it starts. A build never sees them.
 
@@ -74,8 +74,8 @@ What comes next for a student (F02) is a page that combines `schedule` and `post
 | Files | `Cache-Control` | Why |
 | --- | --- | --- |
 | `/_astro/*` | One year, `immutable` | The name contains a hash of the content |
-| Pages, `sw.js`, manifest | `no-cache` | The browser asks each time, so a release shows at once |
-| Errors | `no-store` | A missing file must not be remembered |
+| Pages, `sw.js`, manifest | `public, max-age=0, must-revalidate`, the default of Cloudflare | The browser asks each time, so a release shows at once |
+| Errors | Never `immutable` | A missing file must not be remembered for a year |
 
 The service worker of `app` stores the built pages, scripts, styles and fonts. It has no route for `/api` and no fallback page, because a fallback would answer for `/api` too.
 

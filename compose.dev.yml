@@ -1,7 +1,5 @@
-# Development and tests only: ports on this machine.
+# Development and tests only: a port on this machine.
 # Keep 127.0.0.1, so that no other machine on the network can connect.
 services:
-  web:
-    ports: ["127.0.0.1:${WEB_PORT:-1115}:8080"]
   cms:
     ports: ["127.0.0.1:${CMS_PORT:-4321}:4321"]

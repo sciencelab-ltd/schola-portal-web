@@ -29,7 +29,7 @@ Pull requests are squashed. The title becomes the commit on `main` and the commi
 
 ## Tests
 
-`scripts/test-suite.sh e2e` builds both images and needs Docker. Install its browser once with `bunx playwright install chromium`.
+`scripts/test-suite.sh e2e` builds the sites and the CMS image, and needs Docker. Install its browser once with `bunx playwright install chromium`.
 
 The full rules are in the [Git conventions](.agents/git-conventions.md), [frontend conventions](.agents/frontend-conventions.md) and [testing guidelines](.agents/testing-guidelines.md). Coding agents start with [AGENTS.md](AGENTS.md).
 

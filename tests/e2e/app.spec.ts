@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { colors } from "../../shared/tokens.ts";
 
-// Browsers resolve every *.localhost name to this machine.
-const app = "http://app.localhost:51115";
+const app = "http://localhost:51115";
 
 test("the app opens offline, and the service worker leaves /api alone", async ({
   page,
@@ -13,11 +12,10 @@ test("the app opens offline, and the service worker leaves /api alone", async ({
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 
-  // Nothing routes /api here, so Nginx answers. A cached page would mean the worker did.
+  // Nothing routes /api here, so the 404 page answers. A cached page would mean the worker did.
   const response = await page.goto(`${app}/api/v1/health`);
   expect(response?.status()).toBe(404);
   expect(response?.fromServiceWorker()).toBe(false);
-  expect(response?.headers()["content-type"]).toBe("application/problem+json");
 
   await context.setOffline(true);
   await page.goto(`${app}/?ngay=2027-01-04`);

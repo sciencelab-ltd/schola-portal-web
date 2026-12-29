@@ -5,8 +5,8 @@ Web front ends of OpenSchola, the student portal for THPT Chuyên Lương Văn C
 | Workspace | What it is | Runs as |
 | --- | --- | --- |
 | `cms` | Public pages and the editor, Astro with EmDash | Image `cms`, Node 26, port 4321 |
-| `app` | PWA for students, Astro with Svelte 5 | Static files in image `web`, Nginx, port 8080 |
-| `admin` | Administration, Astro with Svelte 5 | Static files in image `web` |
+| `app` | PWA for students, Astro with Svelte 5 | Static files on Cloudflare |
+| `admin` | Administration, Astro with Svelte 5 | Static files on Cloudflare, behind Cloudflare Access |
 | `shared` | Design tokens, layout, API client | Built into the others |
 
 [Architecture](docs/architecture.md#folders) says what each folder holds.
@@ -35,22 +35,20 @@ S3_ENDPOINT=http://localhost:7070
 
 The editor is at <http://localhost:4321/_emdash/admin>.
 
-With Docker, on the network that schola-portal-infra creates:
+The CMS image, on the network that schola-portal-infra creates:
 
 ```bash
 cp .env.example .env    # then replace every CHANGE_ME
 docker compose -f compose.yml -f compose.dev.yml up --build
 ```
 
-[`compose.dev.yml`](compose.dev.yml) opens the ports on this machine. Staging and production use `compose.yml` alone, which opens none.
-
-`web` picks the site from the host name: `http://app.localhost:1115` and `http://admin.localhost:1115`.
+[`compose.dev.yml`](compose.dev.yml) opens the port on this machine. Staging and production use `compose.yml` alone, which opens none.
 
 ## Check a change
 
 ```bash
 scripts/verify.sh            # lint, types, unit tests, all builds
-scripts/test-suite.sh e2e    # both images in a browser, with PostgreSQL 18 and Versity
+scripts/test-suite.sh e2e    # both sites and the CMS image in a browser
 ```
 
 ## Learn more

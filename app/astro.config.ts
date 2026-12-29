@@ -39,7 +39,7 @@ export default defineConfig({
         // Only the built pages and their files are cached. `/api` matches no route, so the service
         // worker never answers for it; class data kept for offline use gets its own per-account store.
         globPatterns: ["**/*.{html,css,js,woff2}"],
-        // Nginx answers it with status 404, which would make the service worker fail to install.
+        // Cloudflare answers it with status 404, which would make the service worker fail to install.
         globIgnores: ["404.html"],
         // The default would answer every unknown navigation, `/api/*` included, with index.html.
         navigateFallback: null,
