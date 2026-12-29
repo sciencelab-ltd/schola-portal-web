@@ -9,6 +9,7 @@ The [diagrams](diagrams/README.md) show the parts, one page of `app` at work, an
 | `shared/tokens.ts` | Colors, spacing, radius, type sizes | Anything computed from them, which is in `uno.config.ts` | Anywhere |
 | `shared/ui/` | Layout and components that two workspaces use | Components of one workspace | All workspaces |
 | `shared/api/` | API client, error type, types generated from OpenAPI in `generated/` | Calls that belong to one feature | `shared/ui/`, all workspaces |
+| `shared/assets/` | Images that two workspaces use; `brand/` has its own terms | Icons, which come from Material Symbols | `shared/ui/`, all workspaces |
 | `*/src/pages/` | Routes: each file is a URL. A page puts features together | Logic, API calls | Nowhere |
 | `*/src/layouts/` | Frame around the pages: head, navigation | Content of one page | `pages` |
 | `*/src/features/<name>/` | Everything of one feature: islands, API calls, logic, its own stores | Code of another feature | `pages`, `layouts`, itself |

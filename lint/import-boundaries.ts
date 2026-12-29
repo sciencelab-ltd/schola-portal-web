@@ -14,7 +14,7 @@ const site = {
   lib: [],
 };
 const folders: Record<string, Record<string, string[]>> = {
-  shared: { ui: ["api"], api: [] },
+  shared: { ui: ["api", "assets"], api: [], assets: [] },
   app: site,
   admin: site,
   cms: {
