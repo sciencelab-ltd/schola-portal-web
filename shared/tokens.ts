@@ -2,7 +2,7 @@
  * The only file that holds raw design values. uno.config.ts turns it into CSS variables and
  * classes, and the lint rules read the same list, so a value outside it cannot be used.
  *
- * Colors and typography: library "LVC" of the Penpot file "openschola", revision 472, read on
+ * Colors and typography: library "LVC" of the Penpot file "openschola", revision 473, read on
  * 2026-12-29. DESIGN.md says how to update them.
  */
 
